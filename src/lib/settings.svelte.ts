@@ -29,7 +29,9 @@ class Settings {
 
 	/** The current theme's colors, read from the palette in `app.css`; reactive like `theme`. */
 	get surface(): Surface {
-		void this.#theme; // Tracked; `set theme` updates `data-theme` first, so the computed style below matches.
+		// Tracked; `set theme` updates `data-theme` first, so the computed style below matches.
+		// oxlint-disable-next-line typescript/no-meaningless-void-operator -- the read is the point: it subscribes to the theme.
+		void this.#theme;
 		const style = getComputedStyle(document.documentElement);
 		const color = (name: string) => toHex(style.getPropertyValue(name).trim());
 		return { background: color("--bg"), foreground: color("--fg"), selection: color("--selection") };
