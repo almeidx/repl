@@ -24,28 +24,28 @@
 		"@xterm/addon-fit": "^0.11.0",
 		"@xterm/addon-web-links": "^0.12.0",
 		"@xterm/xterm": "^6.0.0",
-		"@zag-js/combobox": "^1.49.0",
-		"@zag-js/svelte": "^1.49.0",
+		"@zag-js/combobox": "^1.49.3",
+		"@zag-js/svelte": "^1.49.3",
 		"monaco-editor": "^0.58.0"
 	},
 	"devDependencies": {
-		"@playwright/test": "^1.65.1",
+		"@playwright/test": "^1.66.0",
 		"@sveltejs/adapter-static": "^4.0.1",
-		"@sveltejs/kit": "^3.4.1",
-		"@sveltejs/vite-plugin-svelte": "^7.3.2",
+		"@sveltejs/kit": "^3.5.3",
+		"@sveltejs/vite-plugin-svelte": "^7.3.3",
 		"@tailwindcss/vite": "^4.3.5",
-		"@types/node": "^26.6.11",
+		"@types/node": "^26.6.12",
 		"@webcontainer/api": "^1.6.4",
-		"oxfmt": "^0.80.0",
-		"oxlint": "^1.95.0",
+		"oxfmt": "^0.83.0",
+		"oxlint": "^1.98.0",
 		"oxlint-tsgolint": "^7.0.2009",
-		"svelte": "^5.59.2",
-		"svelte-check": "^4.7.8",
+		"svelte": "^5.61.1",
+		"svelte-check": "^4.8.1",
 		"tailwindcss": "^4.3.5",
 		"typescript": "~6.0.3",
-		"vite": "^8.4.0",
+		"vite": "^8.4.4",
 		"vitest": "^5.1.2",
-		"wrangler": "^4.168.0"
+		"wrangler": "^4.175.0"
 	},
-	"packageManager": "pnpm@12.23.0"
+	"packageManager": "pnpm@12.29.0"
 }
