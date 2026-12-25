@@ -1,7 +1,7 @@
 <script lang="ts" generics="T">
-	import * as combobox from '@zag-js/combobox';
-	import { normalizeProps, useMachine } from '@zag-js/svelte';
-	import type { Snippet } from 'svelte';
+	import * as combobox from "@zag-js/combobox";
+	import { normalizeProps, useMachine } from "@zag-js/svelte";
+	import type { Snippet } from "svelte";
 
 	interface Props {
 		id: string;
@@ -44,7 +44,7 @@
 		footer,
 		item,
 		compact = false,
-		class: className = '',
+		class: className = "",
 	}: Props = $props();
 
 	// svelte-ignore state_referenced_locally
@@ -64,11 +64,11 @@
 		openOnClick: true,
 		// The input text is owned here (`query`). With `replace`, zag rewrites it from the
 		// collection, which is blank whenever the selected value is not among the shown items.
-		selectionBehavior: 'preserve' as const,
-		positioning: { sameWidth: !compact, gutter: 4, placement: 'bottom-start' as const },
+		selectionBehavior: "preserve" as const,
+		positioning: { sameWidth: !compact, gutter: 4, placement: "bottom-start" as const },
 		onInputValueChange: ({ inputValue, reason }) => {
 			query = inputValue;
-			if (reason === 'input-change') onQuery?.(inputValue);
+			if (reason === "input-change") onQuery?.(inputValue);
 		},
 		onOpenChange: ({ open }) => {
 			if (!open && !allowCustomValue) query = value;
@@ -106,7 +106,7 @@
 	}
 
 	function handleKeydown(event: KeyboardEvent) {
-		if (!allowCustomValue || event.key !== 'Enter' || api.highlightedValue != null) return;
+		if (!allowCustomValue || event.key !== "Enter" || api.highlightedValue != null) return;
 		const custom = query.trim();
 		if (!custom) return;
 		event.preventDefault();
@@ -117,7 +117,7 @@
 </script>
 
 <div class="flex min-w-0 flex-col gap-1.5 {className}" {...api.getRootProps()}>
-	<label class={compact ? 'sr-only' : 'text-xs font-medium text-muted'} {...api.getLabelProps()}>{label}</label>
+	<label class={compact ? "sr-only" : "text-xs font-medium text-muted"} {...api.getLabelProps()}>{label}</label>
 	<div
 		class="flex items-center rounded-lg border border-border bg-bg pr-1 transition-colors focus-within:border-accent data-disabled:opacity-60 {compact
 			? 'h-8 pl-2.5'
@@ -157,7 +157,14 @@
 			class="grid size-8 shrink-0 place-items-center rounded-md text-faint hover:text-fg"
 			{...api.getTriggerProps()}
 		>
-			<svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" class:rotate-180={api.open}>
+			<svg
+				width="14"
+				height="14"
+				viewBox="0 0 16 16"
+				fill="currentColor"
+				aria-hidden="true"
+				class:rotate-180={api.open}
+			>
 				<path d="M4.4 6.4l3.4 3.4a.25.25 0 00.4 0l3.4-3.4a.25.25 0 00-.2-.4H4.6a.25.25 0 00-.2.4z" />
 			</svg>
 		</button>

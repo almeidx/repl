@@ -5,7 +5,7 @@
 	 */
 	interface Props {
 		label: string;
-		orientation: 'horizontal' | 'vertical';
+		orientation: "horizontal" | "vertical";
 		/** Panel size in pixels. */
 		value: number;
 		min: number;
@@ -13,10 +13,10 @@
 		class?: string;
 	}
 
-	let { label, orientation, value = $bindable(), min, max, class: className = '' }: Props = $props();
+	let { label, orientation, value = $bindable(), min, max, class: className = "" }: Props = $props();
 
 	const STEP = 16;
-	const horizontal = $derived(orientation === 'horizontal');
+	const horizontal = $derived(orientation === "horizontal");
 
 	const resize = (size: number) => (value = Math.round(Math.max(min, Math.min(size, max))));
 
@@ -27,12 +27,14 @@
 		const handle = event.currentTarget as HTMLElement;
 		const move = (moved: PointerEvent) => resize(horizontal ? innerHeight - moved.clientY : innerWidth - moved.clientX);
 		handle.setPointerCapture(event.pointerId);
-		handle.addEventListener('pointermove', move);
-		handle.addEventListener('lostpointercapture', () => handle.removeEventListener('pointermove', move), { once: true });
+		handle.addEventListener("pointermove", move);
+		handle.addEventListener("lostpointercapture", () => handle.removeEventListener("pointermove", move), {
+			once: true,
+		});
 	}
 
 	function onkeydown(event: KeyboardEvent) {
-		const [grow, shrink] = horizontal ? ['ArrowUp', 'ArrowDown'] : ['ArrowLeft', 'ArrowRight'];
+		const [grow, shrink] = horizontal ? ["ArrowUp", "ArrowDown"] : ["ArrowLeft", "ArrowRight"];
 		if (event.key === grow) resize(value + STEP);
 		else if (event.key === shrink) resize(value - STEP);
 	}
@@ -49,8 +51,8 @@
 	aria-valuemin={min}
 	aria-valuemax={max}
 	class={[
-		'shrink-0 border-border transition-colors hover:bg-accent focus-visible:bg-accent focus-visible:outline-none',
-		horizontal ? 'h-1 cursor-row-resize border-t' : 'w-1 cursor-col-resize border-l',
+		"shrink-0 border-border transition-colors hover:bg-accent focus-visible:bg-accent focus-visible:outline-none",
+		horizontal ? "h-1 cursor-row-resize border-t" : "w-1 cursor-col-resize border-l",
 		className,
 	]}
 	{onpointerdown}

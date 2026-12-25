@@ -1,9 +1,9 @@
 <script lang="ts">
-	import type { editor, IDisposable } from 'monaco-editor/editor';
-	import { applyTheme, loadMonaco, type LoadedMonaco } from '#lib/monaco.js';
-	import { getTypes, type PackageSpec } from '#lib/npm.js';
-	import { settings } from '#lib/settings.svelte.js';
-	import { onMount, untrack } from 'svelte';
+	import type { editor, IDisposable } from "monaco-editor/editor";
+	import { onMount, untrack } from "svelte";
+	import { applyTheme, loadMonaco, type LoadedMonaco } from "#lib/monaco.js";
+	import { getTypes, type PackageSpec } from "#lib/npm.js";
+	import { settings } from "#lib/settings.svelte.js";
 
 	/** `value` is read once on mount, then kept in sync with the editor's contents. */
 	let { value = $bindable(), packages }: { value: string; packages: readonly PackageSpec[] } = $props();
@@ -23,10 +23,10 @@
 				loaded = result;
 				const created = result.monaco.editor.create(root, {
 					value: untrack(() => value),
-					language: 'typescript',
+					language: "typescript",
 					fontSize: 14,
 					tabSize: 2,
-					wordWrap: 'on',
+					wordWrap: "on",
 					minimap: { enabled: false },
 					scrollBeyondLastLine: false,
 					automaticLayout: true,
@@ -36,7 +36,7 @@
 				instance = created;
 			},
 			(caught: unknown) => {
-				if (!disposed) error = caught instanceof Error ? caught.message : 'Failed to load the editor';
+				if (!disposed) error = caught instanceof Error ? caught.message : "Failed to load the editor";
 			},
 		);
 		return () => {

@@ -1,13 +1,23 @@
 <script lang="ts">
-	import type { Snippet } from 'svelte';
-	import ThemeToggle from './ThemeToggle.svelte';
+	import type { Snippet } from "svelte";
+	import ThemeToggle from "./ThemeToggle.svelte";
 
 	let { children, actions }: { children?: Snippet; actions?: Snippet } = $props();
 </script>
 
 <header class="flex h-12 shrink-0 items-center gap-3 border-b border-border px-4 max-sm:gap-2 max-sm:px-2">
 	<a href="/" class="flex items-center gap-1.5 font-semibold tracking-tight text-fg">
-		<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+		<svg
+			width="18"
+			height="18"
+			viewBox="0 0 24 24"
+			fill="none"
+			stroke="currentColor"
+			stroke-width="2.25"
+			stroke-linecap="round"
+			stroke-linejoin="round"
+			aria-hidden="true"
+		>
 			<path d="M5 7l5 5-5 5M13 18h6" />
 		</svg>
 		<span class="max-sm:sr-only">repl</span>
