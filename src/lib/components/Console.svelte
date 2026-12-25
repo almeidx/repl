@@ -1,7 +1,7 @@
 <script lang="ts">
-	import type { Terminal } from '@xterm/xterm';
-	import { settings, type Surface } from '#lib/settings.svelte.js';
-	import { onMount, untrack } from 'svelte';
+	import type { Terminal } from "@xterm/xterm";
+	import { onMount, untrack } from "svelte";
+	import { settings, type Surface } from "#lib/settings.svelte.js";
 
 	let root: HTMLDivElement;
 	let terminal = $state.raw<Terminal | null>(null);
@@ -28,18 +28,18 @@
 		let frame = 0;
 		// Loaded after first paint; output is buffered in `pending` until then.
 		void Promise.all([
-			import('@xterm/xterm'),
-			import('@xterm/addon-fit'),
-			import('@xterm/addon-web-links'),
-			import('@xterm/xterm/css/xterm.css'),
+			import("@xterm/xterm"),
+			import("@xterm/addon-fit"),
+			import("@xterm/addon-web-links"),
+			import("@xterm/xterm/css/xterm.css"),
 		]).then(([{ Terminal }, { FitAddon }, { WebLinksAddon }]) => {
 			if (disposed) return;
 			const created = new Terminal({
 				theme: terminalTheme(untrack(() => settings.surface)),
 				fontSize: 13,
 				fontFamily: getComputedStyle(root).fontFamily,
-				cursorStyle: 'bar',
-				cursorInactiveStyle: 'none',
+				cursorStyle: "bar",
+				cursorInactiveStyle: "none",
 				disableStdin: true,
 				scrollback: 10_000,
 				convertEol: true,

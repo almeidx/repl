@@ -1,7 +1,7 @@
 <script lang="ts">
-	import { settings } from '#lib/settings.svelte.js';
+	import { settings } from "#lib/settings.svelte.js";
 
-	const next = $derived(settings.theme === 'dark' ? 'light' : 'dark');
+	const next = $derived(settings.theme === "dark" ? "light" : "dark");
 </script>
 
 <button
@@ -11,8 +11,17 @@
 	title="Switch to {next} theme"
 	onclick={() => (settings.theme = next)}
 >
-	<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-		{#if settings.theme === 'dark'}
+	<svg
+		width="16"
+		height="16"
+		viewBox="0 0 24 24"
+		fill="none"
+		stroke="currentColor"
+		stroke-width="2"
+		stroke-linecap="round"
+		aria-hidden="true"
+	>
+		{#if settings.theme === "dark"}
 			<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
 		{:else}
 			<circle cx="12" cy="12" r="4" />
