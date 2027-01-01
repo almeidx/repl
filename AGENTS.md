@@ -28,7 +28,8 @@ miss while changing the code.
   same-origin.
 - Code and installed packages are encoded in the URL hash by
   `src/lib/share.ts`. That format is a shared-link compatibility boundary
-  (legacy `?pkg=` links included) and must never be sent to a server.
+  (legacy `?pkg=` links included) and must never be sent to a server. Links
+  from when the editor was at `/` are forwarded by `static/shared-link.js`.
 - Every package name/version from user input or a shared link goes through
   `parseSpec` in `src/lib/npm.ts` before reaching `npm install` or a URL, and
   installs always ask for confirmation, with lifecycle scripts off by default.
@@ -49,7 +50,9 @@ miss while changing the code.
 - `src/lib/components/` — `Editor` (Monaco), `Console` (xterm),
   `PackagePanel`, `InstallDialog`, `Splitter`. `SiteHeader`, `ThemeToggle`
   and `Combobox` are copies shared with the diff repo; keep them generic and
-  in sync rather than specializing them here.
+  in sync rather than specializing them here. So is `Landing`, the almeidx.dev
+  look of the landing page, which the serialize repo has too.
+- `src/routes/` — the landing page at `/` and the REPL itself at `/editor`
 - `static/_headers` — isolation and security headers
 
 ## Validation
