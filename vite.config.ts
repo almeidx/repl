@@ -94,6 +94,10 @@ export default defineConfig({
 			}),
 		}),
 	],
+	build: {
+		// The CSP blocks `data:` fonts, which is what Vite turns small ones into.
+		assetsInlineLimit: (path) => (path.endsWith(".woff2") ? false : undefined),
+	},
 	optimizeDeps: {
 		exclude: ["@webcontainer/api"],
 	},

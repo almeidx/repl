@@ -6,7 +6,8 @@
 </script>
 
 <header class="flex h-12 shrink-0 items-center gap-3 border-b border-border px-4 max-sm:gap-2 max-sm:px-2">
-	<a href="/" class="flex items-center gap-1.5 font-semibold tracking-tight text-fg">
+	<!-- A full page load, so leaving the editor tears down its sandbox. -->
+	<a href="/" data-sveltekit-reload class="flex items-center gap-1.5 font-semibold tracking-tight text-fg">
 		<svg
 			width="18"
 			height="18"

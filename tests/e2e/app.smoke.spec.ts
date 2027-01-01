@@ -15,7 +15,7 @@ test("serves an isolated, prerendered page with a bundled editor", async ({ page
 	const requests: string[] = [];
 	page.on("request", (request) => requests.push(request.url()));
 
-	const response = await page.goto("/");
+	const response = await page.goto("/editor");
 	const headers = response!.headers();
 	expect(headers["cross-origin-embedder-policy"]).toBe("require-corp");
 	expect(headers["cross-origin-opener-policy"]).toBe("same-origin");
@@ -33,7 +33,7 @@ test("serves an isolated, prerendered page with a bundled editor", async ({ page
 });
 
 test("runs, reruns, stops and keeps the code in the URL", async ({ page }) => {
-	await page.goto("/");
+	await page.goto("/editor");
 	const run = page.getByRole("button", { name: "Run" });
 	await expect(page.locator(".monaco-editor .view-lines")).toContainText("Hello, world!");
 
@@ -57,7 +57,7 @@ test("runs, reruns, stops and keeps the code in the URL", async ({ page }) => {
 });
 
 test("installs a package after confirmation and makes it importable", async ({ page }) => {
-	await page.goto("/");
+	await page.goto("/editor");
 	await page.getByRole("textbox", { name: "Package name" }).fill("ms");
 	await page.getByRole("button", { name: "Add" }).click();
 
@@ -78,7 +78,9 @@ test("installs a package after confirmation and makes it importable", async ({ p
 
 test("shared links restore code and ask before installing their packages", async ({ page }) => {
 	await page.clock.install();
-	await page.goto(`/#${hashOf({ code: "console.log('shared')", packages: [{ name: "lodash", version: "4.17.21" }] })}`);
+	await page.goto(
+		`/editor#${hashOf({ code: "console.log('shared')", packages: [{ name: "lodash", version: "4.17.21" }] })}`,
+	);
 	const linkPackages = () => JSON.parse(atob(new URL(page.url()).hash.slice(1))).packages;
 
 	const dialog = page.getByRole("dialog", { name: "Install package?" });
@@ -97,11 +99,32 @@ test("shared links restore code and ask before installing their packages", async
 	await expect(page.getByRole("list", { name: "Installed packages" })).toContainText("Nothing installed");
 });
 
+test("the landing page opens the editor", async ({ page }) => {
+	await page.goto("/");
+	await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+	await page.getByRole("link", { name: "Open the editor" }).click();
+	await expect(page).toHaveURL(/\/editor/);
+	await expect(page.locator(".monaco-editor .view-lines")).toContainText("Hello, world!");
+});
+
+test("links shared before the editor moved still open their code and packages", async ({ page }) => {
+	await page.goto(`/#${hashOf({ code: "console.log('old link')" })}`);
+	await expect(page).toHaveURL(/\/editor#/);
+	await expect(page.locator(".monaco-editor .view-lines")).toContainText("console.log('old link')");
+
+	await page.goto("/");
+	await page.goto(`/#${hashOf({ code: "console.log('pasted link')" })}`);
+	await expect(page.locator(".monaco-editor .view-lines")).toContainText("console.log('pasted link')");
+
+	await page.goto("/?pkg=lodash@4.17.21");
+	await expect(page.getByRole("dialog", { name: "Install package?" })).toContainText("4.17.21");
+});
+
 test("malformed shared links fall back to the default code", async ({ page }) => {
 	const errors: string[] = [];
 	page.on("pageerror", (error) => errors.push(error.message));
 
-	await page.goto(`/#${hashOf({ code: { broken: true }, packages: [{ name: "lodash", version: "latest" }] })}`);
+	await page.goto(`/editor#${hashOf({ code: { broken: true }, packages: [{ name: "lodash", version: "latest" }] })}`);
 	await expect(page.locator(".monaco-editor .view-lines")).toContainText("Hello, world!");
 	await expect(page.getByRole("dialog")).toBeHidden();
 	expect(errors).toEqual([]);
@@ -111,7 +134,7 @@ test.describe("on a phone", () => {
 	test.use({ viewport: { width: 375, height: 667 } });
 
 	test("packages open as a sheet over the editor", async ({ page }) => {
-		await page.goto("/");
+		await page.goto("/editor");
 		const panel = page.getByRole("complementary", { name: "Packages" });
 		await expect(page.locator(".monaco-editor")).toBeVisible();
 		await expect(panel).toBeHidden();
