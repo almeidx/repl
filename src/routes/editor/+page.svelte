@@ -123,12 +123,12 @@
 	}}
 />
 
-<div class="flex h-dvh flex-col">
+<div class="flex h-dvh flex-col overflow-hidden">
 	<SiteHeader>
 		{#if runtime.status === "running"}
 			<button
 				type="button"
-				class="flex h-8 items-center gap-2 rounded-lg bg-danger px-3 text-sm font-semibold text-white hover:opacity-90"
+				class="flex h-8 items-center gap-2 rounded-md bg-fg px-3 text-sm font-semibold text-bg hover:opacity-90"
 				title={hint(commands.stop)}
 				onclick={commands.stop.action}
 			>
@@ -140,7 +140,7 @@
 		{:else}
 			<button
 				type="button"
-				class="flex h-8 items-center gap-2 rounded-lg bg-accent px-3 text-sm font-semibold text-white transition-opacity hover:opacity-90 disabled:opacity-60"
+				class="flex h-8 items-center gap-2 rounded-md bg-accent px-3 text-sm font-semibold text-bg transition-opacity hover:opacity-90 disabled:opacity-60"
 				title={hint(commands.run)}
 				disabled={runtime.busy}
 				onclick={run}

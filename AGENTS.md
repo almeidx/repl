@@ -50,8 +50,9 @@ miss while changing the code.
 - `src/lib/components/` — `Editor` (Monaco), `Console` (xterm),
   `PackagePanel`, `InstallDialog`, `Splitter`. `SiteHeader`, `ThemeToggle`
   and `Combobox` are copies shared with the diff repo; keep them generic and
-  in sync rather than specializing them here. So is `Landing`, the almeidx.dev
-  look of the landing page, which the serialize repo has too.
+  in sync rather than specializing them here. So is `Landing`, the landing
+  page's layout, which the serialize repo has too. The palette and fonts in
+  `src/app.css` are those of almeidx.dev, and the three repos share them
 - `src/routes/` — the landing page at `/` and the REPL itself at `/editor`
 - `static/_headers` — isolation and security headers
 

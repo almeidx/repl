@@ -119,7 +119,7 @@
 <div class="flex min-w-0 flex-col gap-1.5 {className}" {...api.getRootProps()}>
 	<label class={compact ? "sr-only" : "text-xs font-medium text-muted"} {...api.getLabelProps()}>{label}</label>
 	<div
-		class="flex items-center rounded-lg border border-border bg-bg pr-1 transition-colors focus-within:border-accent data-disabled:opacity-60 {compact
+		class="flex items-center rounded-md border border-border bg-bg pr-1 transition-colors focus-within:border-accent data-disabled:opacity-60 {compact
 			? 'h-8 pl-2.5'
 			: 'h-10 pl-3'}"
 		{...api.getControlProps()}

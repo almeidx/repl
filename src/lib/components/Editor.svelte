@@ -24,6 +24,7 @@
 				const created = result.monaco.editor.create(root, {
 					value: untrack(() => value),
 					language: "typescript",
+					fontFamily: getComputedStyle(root).fontFamily,
 					fontSize: 14,
 					tabSize: 2,
 					wordWrap: "on",
@@ -75,4 +76,4 @@
 {#if error}
 	<p class="flex-1 p-4 text-danger" role="alert">{error}. Check your connection and reload the page.</p>
 {/if}
-<div bind:this={root} class="min-h-0 flex-1" class:hidden={error}></div>
+<div bind:this={root} class="min-h-0 flex-1 font-mono" class:hidden={error}></div>

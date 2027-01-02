@@ -1,6 +1,4 @@
 <script lang="ts">
-	import "@fontsource-variable/atkinson-hyperlegible-mono";
-	import "@fontsource-variable/atkinson-hyperlegible-next";
 	import type { Snippet } from "svelte";
 	import ThemeToggle from "./ThemeToggle.svelte";
 
@@ -23,7 +21,7 @@
 			<img src="/favicon.svg" alt="" width="40" height="40" class="rounded-lg" />
 			{name}
 		</p>
-		<div class="-mr-2"><ThemeToggle /></div>
+		<ThemeToggle />
 	</header>
 
 	<main class="flex-1">
@@ -43,35 +41,9 @@
 </div>
 
 <style>
-	/* The look of almeidx.dev. Set on the root, where app.css derives every color and font from these. */
+	/* Not in app.css: the tool fills the window and never scrolls as a page. */
 	:global(:root:has(.landing)) {
-		--bg: hsl(240 25% 99%);
-		--surface: hsl(237 22% 95%);
-		--raised: hsl(237 22% 92%);
-		--border: hsl(237 16% 89%);
-		--fg: hsl(237 24% 11%);
-		--muted: hsl(237 8% 42%);
-		--accent: hsl(342 68% 44%);
-		--font-sans: "Atkinson Hyperlegible Next Variable", ui-sans-serif, system-ui, sans-serif;
-		--font-mono: "Atkinson Hyperlegible Mono Variable", ui-monospace, monospace;
-		overflow: auto;
-		font-size: 100%;
 		scrollbar-gutter: stable;
-	}
-
-	:global(:root[data-theme="dark"]:has(.landing)) {
-		--bg: hsl(237 24% 8%);
-		--surface: hsl(237 20% 12%);
-		--raised: hsl(237 20% 15%);
-		--border: hsl(237 18% 18%);
-		--fg: hsl(237 20% 94%);
-		--muted: hsl(237 12% 66%);
-		--accent: hsl(342 82% 67%);
-	}
-
-	:global(:root:has(.landing) body) {
-		overflow: visible;
-		font-size: 1rem;
 	}
 
 	.landing :global(a:not(.open)) {
