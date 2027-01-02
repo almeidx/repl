@@ -1,6 +1,7 @@
 <script lang="ts">
 	import type { Terminal } from "@xterm/xterm";
 	import { onMount, untrack } from "svelte";
+	import { loadMonoFont } from "#lib/fonts.js";
 	import { settings, type Surface } from "#lib/settings.svelte.js";
 
 	let root: HTMLDivElement;
@@ -32,6 +33,7 @@
 			import("@xterm/addon-fit"),
 			import("@xterm/addon-web-links"),
 			import("@xterm/xterm/css/xterm.css"),
+			loadMonoFont(),
 		]).then(([{ Terminal }, { FitAddon }, { WebLinksAddon }]) => {
 			if (disposed) return;
 			const created = new Terminal({

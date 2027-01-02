@@ -2,6 +2,7 @@ import type * as Monaco from "monaco-editor/editor";
 import EditorWorker from "monaco-editor/editor/editor.worker?worker";
 import type * as TypeScriptFeatures from "monaco-editor/languages/features/typescript/register";
 import TsWorker from "monaco-editor/languages/features/typescript/ts.worker?worker";
+import { loadMonoFont } from "./fonts.js";
 import type { Surface, Theme } from "./settings.svelte.js";
 
 export interface LoadedMonaco {
@@ -51,6 +52,7 @@ async function load(): Promise<LoadedMonaco> {
 		noEmit: true,
 	});
 	typescriptDefaults.setEagerModelSync(false);
+	await loadMonoFont();
 
 	return { monaco, typescript };
 }

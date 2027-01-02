@@ -67,13 +67,13 @@
 </script>
 
 <div class="flex h-full flex-col">
-	<h2 class="px-4 pt-3 text-xs font-medium text-muted">Packages</h2>
+	<h2 class="px-4 pt-3 text-xs font-medium tracking-wider text-muted uppercase">Packages</h2>
 
 	<form class="flex flex-col gap-2 border-b border-border p-3" onsubmit={submit}>
 		<label class="sr-only" for="package-name">Package name</label>
 		<input
 			id="package-name"
-			class="h-8 rounded-lg border border-border bg-bg px-2.5 font-mono text-sm outline-none transition-colors placeholder:font-sans placeholder:text-faint focus:border-accent"
+			class="h-8 rounded-md border border-border bg-bg px-2.5 font-mono text-sm outline-none transition-colors placeholder:font-sans placeholder:text-faint focus:border-accent"
 			placeholder="Package name"
 			autocomplete="off"
 			spellcheck="false"
@@ -109,7 +109,7 @@
 			</Combobox>
 			<button
 				type="submit"
-				class="h-8 rounded-lg bg-accent px-3 text-sm font-semibold text-white transition-opacity hover:opacity-90 disabled:opacity-40"
+				class="h-8 rounded-md bg-accent px-3 text-sm font-semibold text-bg transition-opacity hover:opacity-90 disabled:opacity-40"
 				disabled={!trimmed}
 			>
 				Add
@@ -119,7 +119,7 @@
 
 	<div class="px-3 text-xs" aria-live="polite">
 		{#if error}
-			<p class="mt-2 rounded-lg border border-danger/30 bg-danger/10 px-2.5 py-1.5 text-danger">{error}</p>
+			<p class="mt-2 rounded-md border border-danger/30 bg-danger/10 px-2.5 py-1.5 text-danger">{error}</p>
 		{:else if installing > 0}
 			<p class="mt-2 text-muted">Installing {installing} {installing === 1 ? "package" : "packages"}…</p>
 		{/if}

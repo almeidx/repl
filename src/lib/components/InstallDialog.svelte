@@ -43,7 +43,7 @@
 <dialog
 	bind:this={dialog}
 	aria-labelledby="install-title"
-	class="m-auto w-[min(28rem,calc(100%-2rem))] rounded-2xl border border-border bg-surface text-fg shadow-xl shadow-black/30 backdrop:bg-black/50"
+	class="m-auto w-[min(28rem,calc(100%-2rem))] rounded-lg border border-border bg-bg text-fg shadow-xl shadow-black/30 backdrop:bg-black/50"
 	oncancel={(event) => {
 		event.preventDefault();
 		settle(null);
@@ -60,7 +60,7 @@
 			<p class="mt-1 text-sm text-muted">
 				{request.source === "share" ? "This shared link installs" : "This installs"} into the sandbox in this tab.
 			</p>
-			<ul class="mt-4 max-h-40 divide-y divide-border overflow-auto rounded-lg border border-border bg-bg">
+			<ul class="mt-4 max-h-40 divide-y divide-border overflow-auto rounded-md border border-border bg-surface">
 				{#each request.packages as spec (spec.name)}
 					<li class="flex items-center justify-between gap-2 px-3 py-1.5 font-mono text-sm">
 						<span class="truncate">{spec.name}</span>
@@ -81,14 +81,14 @@
 			<div class="mt-5 flex justify-end gap-2">
 				<button
 					type="button"
-					class="rounded-lg border border-border px-4 py-2 text-sm font-medium hover:bg-raised"
+					class="rounded-md border border-border px-4 py-2 text-sm font-medium hover:bg-raised"
 					onclick={() => settle(null)}
 				>
 					Cancel
 				</button>
 				<button
 					type="button"
-					class="rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-white hover:opacity-90"
+					class="rounded-md bg-accent px-4 py-2 text-sm font-semibold text-bg hover:opacity-90"
 					onclick={() => settle({ allowScripts })}
 				>
 					Install

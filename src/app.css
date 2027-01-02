@@ -1,6 +1,9 @@
 @import "tailwindcss";
 
-/* Same palette as diff.almeidx.dev. Monaco and xterm read `--bg`, `--fg` and `--selection` via `settings.surface`. */
+/*
+ * The palette of almeidx.dev: neutrals tinted with navy, one crimson accent. The diff and serialize repos have it too.
+ * Monaco and xterm read `--bg`, `--fg` and `--selection` via `settings.surface`.
+ */
 @theme {
 	--color-bg: var(--bg);
 	--color-surface: var(--surface);
@@ -13,50 +16,49 @@
 	--color-success: var(--success);
 	--color-danger: var(--danger);
 
-	--font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-	--font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+	--font-sans: "Atkinson Hyperlegible Next Variable", ui-sans-serif, system-ui, sans-serif;
+	--font-mono: "Atkinson Hyperlegible Mono Variable", ui-monospace, monospace;
 }
 
 :root {
 	color-scheme: light;
-	--bg: #ffffff;
-	--surface: #f5f5f5;
-	--raised: #ededed;
-	--border: #e5e5e5;
-	--fg: #0a0a0a;
-	--muted: #525252;
-	--faint: #a3a3a3;
-	--accent: #009fff;
-	--success: #18a46c;
-	--danger: #d52c36;
-	--selection: #009fff40;
+	--bg: hsl(240 25% 99%);
+	--surface: hsl(237 22% 95%);
+	--raised: hsl(237 22% 92%);
+	--border: hsl(237 16% 89%);
+	--fg: hsl(237 24% 11%);
+	--muted: hsl(237 8% 42%);
+	--faint: hsl(237 8% 60%);
+	--accent: hsl(342 68% 44%);
+	--success: #0b6e46;
+	--danger: #b81d28;
+	--selection: hsl(342 68% 44% / 20%);
 }
 
 :root[data-theme="dark"] {
 	color-scheme: dark;
-	--bg: #0a0a0a;
-	--surface: #141414;
-	--raised: #1d1d1d;
-	--border: #262626;
-	--fg: #fafafa;
-	--muted: #a3a3a3;
-	--faint: #525252;
-	--accent: #009fff;
+	--bg: hsl(237 24% 8%);
+	--surface: hsl(237 20% 12%);
+	--raised: hsl(237 20% 15%);
+	--border: hsl(237 18% 18%);
+	--fg: hsl(237 20% 94%);
+	--muted: hsl(237 12% 66%);
+	--faint: hsl(237 10% 46%);
+	--accent: hsl(342 82% 67%);
 	--success: #07c480;
-	--danger: #ff2e3f;
-	--selection: #009fff55;
+	--danger: #ff6b76;
+	--selection: hsl(342 82% 67% / 28%);
 }
 
 @layer base {
 	html,
 	body {
 		height: 100%;
-		overflow: hidden;
 		background: var(--bg);
 		color: var(--fg);
 		font-family: var(--font-sans);
-		font-size: 14px;
 		line-height: 1.5;
+		text-rendering: optimizeLegibility;
 		-webkit-font-smoothing: antialiased;
 	}
 
@@ -71,6 +73,10 @@
 	:focus-visible {
 		outline: 2px solid var(--accent);
 		outline-offset: 2px;
+	}
+
+	::selection {
+		background: var(--selection);
 	}
 }
 
